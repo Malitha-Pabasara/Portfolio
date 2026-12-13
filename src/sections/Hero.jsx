@@ -11,7 +11,7 @@ const Hero = () => {
     gsap.fromTo(
       ".hero-text h1",
       { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power2.inOut" }
+      { y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power2.inOut" },
     );
   });
 
@@ -21,13 +21,16 @@ const Hero = () => {
         <img src="/images/bg.png" alt="" />
       </div>
 
-      <div className="hero-layout">
+      <div className="relative hero-layout">
+        <div className="absolute bottom-0 right-0 z-10">
+          <img src="/images/bg.png" alt="" />
+        </div>
         {/* LEFT: Hero Content */}
         <header className="flex flex-col justify-center md:w-full w-screen md:px-20 px-5">
           <div className="flex flex-col gap-7">
             <div className="hero-text">
               <h1>
-                Shaping
+                Building
                 <span className="slide">
                   <span className="wrapper">
                     {words.map((word, index) => (
@@ -46,17 +49,18 @@ const Hero = () => {
                   </span>
                 </span>
               </h1>
-              <h1>into Real Projects</h1>
-              <h1>that Deliver Results</h1>
+              <h1>Ideas into Solutions</h1>
+              <h1>One Project at a Time</h1>
             </div>
-
             <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
-              Hi, I’m Adrian, a developer based in Croatia with a passion for
-              code.
+              It's Malitha, Computer Science undergraduate at the University of
+              Ruhuna,
+              <br />
+              passionate about Full Stack Development and Software Engineering.
             </p>
 
             <Button
-              text="See My Work"
+              text="Explore My Projects"
               className="md:w-80 md:h-16 w-60 h-12"
               id="counter"
             />
@@ -65,7 +69,7 @@ const Hero = () => {
 
         {/* RIGHT: 3D Model or Visual */}
         <figure>
-          <div className="hero-3d-layout">
+          <div className="hero-3d-layout z-30">
             <HeroExperience />
           </div>
         </figure>
