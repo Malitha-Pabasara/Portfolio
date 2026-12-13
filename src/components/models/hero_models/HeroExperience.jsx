@@ -1,42 +1,53 @@
-import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { useMediaQuery } from "react-responsive";
 
-import { Room } from "./Room";
-import HeroLights from "./HeroLights";
 import Particles from "./Particles";
-import { Suspense } from "react";
+import ProfileCard from "../../ProfileCard";
 
 const HeroExperience = () => {
-  const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
-  const isTablet = useMediaQuery({ query: "(max-width: 1024px)" });
-
   return (
-    <Canvas camera={{ position: [0, 0, 15], fov: 45 }}>
-      {/* deep blue ambient */}
-      <ambientLight intensity={0.2} color="#1a1a40" />
-      {/* Configure OrbitControls to disable panning and control zoom based on device type */}
-      <OrbitControls
-        enablePan={false} // Prevents panning of the scene
-        enableZoom={!isTablet} // Disables zoom on tablets
-        maxDistance={20} // Maximum distance for zooming out
-        minDistance={5} // Minimum distance for zooming in
-        minPolarAngle={Math.PI / 5} // Minimum angle for vertical rotation
-        maxPolarAngle={Math.PI / 2} // Maximum angle for vertical rotation
-      />
-
-      <Suspense fallback={null}>
-        <HeroLights />
-        <Particles count={100} />
-        <group
-          scale={isMobile ? 0.7 : 1}
-          position={[0, -3.5, 0]}
-          rotation={[0, -Math.PI / 4, 0]}
+    <div className="relative border-2 border-amber-300 w-full h-[500px] flex items-center justify-center">
+      {/* 3D Particle Background */}
+      <div className="absolute inset-0 z-0">
+        <Canvas
+          camera={{
+            position: [0, 0, 15],
+            fov: 45,
+          }}
+          dpr={[1, 1.5]}
+          gl={{
+            alpha: true,
+            antialias: false,
+            powerPreference: "low-power",
+          }}
         >
-          <Room />
-        </group>
-      </Suspense>
-    </Canvas>
+          <Particles count={180} />
+        </Canvas>
+      </div>
+
+      {/* Profile Card Foreground */}
+      <div className=" border-2 border-white-50 z-10 flex items-center justify-center w-full">
+        <ProfileCard
+          name="Javi A. Torres"
+          title="Software Engineer"
+          handle="javicodes"
+          status="Online"
+          contactText="Contact"
+          avatarUrl="/path/to/portrait.png"
+          iconUrl="/images/iconpattern.png"
+          holo={0.8}
+          glare={0.5}
+          tiltStrength={12}
+          parallax={8}
+          radius={16}
+          enableTilt
+          intro
+          showUserInfo
+          enableMobileTilt={false}
+          theme="dark"
+          onContactClick={() => console.log("Contact clicked")}
+        />
+      </div>
+    </div>
   );
 };
 

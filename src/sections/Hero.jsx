@@ -69,7 +69,7 @@ const Hero = () => {
 
         {/* RIGHT: 3D Model or Visual */}
         <figure>
-          <div className="hero-3d-layout z-30">
+          <div className="hero-3d-layout flex justify-center items-center border-2 border-white-50 z-30">
             <HeroExperience />
           </div>
         </figure>
