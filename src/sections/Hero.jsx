@@ -1,6 +1,6 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-
+import ProfileCard from "../components/ProfileCard";
 import AnimatedCounter from "../components/AnimatedCounter";
 import Button from "../components/Button";
 import { words } from "../constants";
@@ -26,7 +26,8 @@ const Hero = () => {
           <img src="/images/bg.png" alt="" />
         </div>
         {/* LEFT: Hero Content */}
-        <header className="flex flex-col justify-center md:w-full w-screen md:px-20 px-5">
+        <header className="flex flex-col justify-center border-2 border-white-50 w-full xl:w-[60%] md:px-20 px-5">
+          {" "}
           <div className="flex flex-col gap-7">
             <div className="hero-text">
               <h1>
@@ -67,12 +68,39 @@ const Hero = () => {
           </div>
         </header>
 
-        {/* RIGHT: 3D Model or Visual */}
-        <figure>
-          <div className="hero-3d-layout flex justify-center items-center border-2 border-white-50 z-30">
+        {/* RIGHT: 3D Particles + Profile Card */}
+        <div className="relative border-amber-200 border-2 flex justify-center items-center w-[40%] min-h-[500px]">
+          {/* Background 3D Particles */}
+          <div className="absolute inset-0 z-0">
             <HeroExperience />
           </div>
-        </figure>
+
+          {/* Foreground Profile Card */}
+          <div className="relative border-2 border-white-50 z-10 flex items-center justify-center w-full">
+            <ProfileCard
+              name="Malitha Pabasara"
+              title="Computer Science Undergraduate"
+              handle="malitha"
+              status="Available"
+              contactText="Contact"
+              avatarUrl="/images/profile.png"
+              iconUrl="/images/iconpattern.png"
+              holo={0.8}
+              glare={0.5}
+              tiltStrength={12}
+              parallax={8}
+              radius={16}
+              enableTilt
+              intro
+              showUserInfo
+              enableMobileTilt={false}
+              theme="dark"
+              onContactClick={() => {
+                window.location.href = "mailto:your-email@example.com";
+              }}
+            />
+          </div>
+        </div>
       </div>
 
       <AnimatedCounter />
