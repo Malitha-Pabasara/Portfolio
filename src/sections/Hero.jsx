@@ -1,32 +1,65 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+
 import ProfileCard from "../components/ProfileCard";
 import AnimatedCounter from "../components/AnimatedCounter";
 import Button from "../components/Button";
 import { words } from "../constants";
 import HeroExperience from "../components/models/hero_models/HeroExperience";
+import DarkVeil from "../components/DarkVeil";
 
 const Hero = () => {
   useGSAP(() => {
     gsap.fromTo(
       ".hero-text h1",
       { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power2.inOut" },
+      {
+        y: 0,
+        opacity: 1,
+        stagger: 0.2,
+        duration: 1,
+        ease: "power2.inOut",
+      },
     );
   });
 
   return (
-    <section id="hero" className="relative overflow-hidden">
-      <div className="absolute top-0 left-0 z-10">
-        <img src="/images/bg.png" alt="" />
+    <section
+      id="hero"
+      className="border-2 border-green-400 relative overflow-hidden"
+    >
+      {/* DarkVeil Background - Full Hero Section */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <DarkVeil
+          color="#1e014c"
+          speed={0.5}
+          scale={1}
+          rotation={0}
+          flow={1}
+          warp={0}
+          variation={0}
+          sheen={0}
+          glow={0.4}
+          brightness={1}
+          grain={0.03}
+          quality={0.5}
+          fade={0}
+          opacity={1}
+          mouseInteraction
+          mouseStrength={1}
+          intro
+          lightMode={false}
+        />
       </div>
 
-      <div className="relative hero-layout">
-        <div className="absolute bottom-0 right-0 z-10">
-          <img src="/images/bg.png" alt="" />
-        </div>
+      <div className="relative border-2 border-red-400 hero-layout">
+        {/* Existing Background Image 
+      <div className="absolute top-0 left-0 z-10">
+        <img src="/images/bg.png" alt="" />
+      </div>*/}
+
         {/* LEFT: Hero Content */}
-        <header className="flex flex-col justify-center border-2 border-white-50 w-full xl:w-[60%] md:px-20 px-5">
+        <header className="flex flex-col justify-center border-2 border-white-50 w-full xl:w-[58%] md:px-20 px-5">
           {" "}
           <div className="flex flex-col gap-7">
             <div className="hero-text">
@@ -50,9 +83,11 @@ const Hero = () => {
                   </span>
                 </span>
               </h1>
+
               <h1>into Real Solutions</h1>
               <h1>One Project at a Time</h1>
             </div>
+
             <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
               It's Malitha, Computer Science undergraduate at the University of
               Ruhuna,
@@ -69,7 +104,7 @@ const Hero = () => {
         </header>
 
         {/* RIGHT: 3D Particles + Profile Card */}
-        <div className="relative border-amber-200 border-2 flex justify-center items-center w-[40%] min-h-[500px]">
+        <div className="relative border-amber-200 border-2 flex justify-center items-center w-[42%] h-screen">
           {/* Background 3D Particles */}
           <div className="absolute inset-0 z-0">
             <HeroExperience />
