@@ -24,10 +24,7 @@ const Hero = () => {
   });
 
   return (
-    <section
-      id="hero"
-      className="border-2 border-green-400 relative overflow-hidden"
-    >
+    <section id="hero" className="relative overflow-hidden">
       {/* DarkVeil Background - Full Hero Section */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <DarkVeil
@@ -52,14 +49,14 @@ const Hero = () => {
         />
       </div>
 
-      <div className="relative border-2 border-red-400 hero-layout">
+      <div className="relative  hero-layout">
         {/* Existing Background Image 
       <div className="absolute top-0 left-0 z-10">
         <img src="/images/bg.png" alt="" />
       </div>*/}
 
         {/* LEFT: Hero Content */}
-        <header className="flex flex-col justify-center border-2 border-white-50 w-full xl:w-[58%] md:px-20 px-5">
+        <header className="flex flex-col justify-center w-full xl:w-[58%] md:px-20 px-5">
           {" "}
           <div className="flex flex-col gap-7">
             <div className="hero-text">
@@ -104,14 +101,14 @@ const Hero = () => {
         </header>
 
         {/* RIGHT: 3D Particles + Profile Card */}
-        <div className="relative border-amber-200 border-2 flex justify-center items-center w-[42%] h-screen">
+        <div className="relative flex justify-center items-center w-[42%] h-screen">
           {/* Background 3D Particles */}
           <div className="absolute inset-0 z-0">
             <HeroExperience />
           </div>
 
           {/* Foreground Profile Card */}
-          <div className="relative border-2 border-white-50 z-10 flex items-center justify-center w-full">
+          <div className="relative z-10 flex items-center justify-center w-full">
             <ProfileCard
               name="Malitha Pabasara"
               title="Computer Science Undergraduate"
